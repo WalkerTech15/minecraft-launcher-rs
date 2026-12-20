@@ -4,7 +4,7 @@ A lightweight Minecraft: Java Edition launcher being developed in Rust with egui
 
 ## Project status
 
-The repository is at its initial setup stage. The launcher implementation and build configuration are not yet available.
+The repository contains an initial Rust library scaffold with egui. The launcher implementation is not yet available.
 
 ## Goals
 
@@ -21,7 +21,7 @@ These are planned goals and are subject to change as development progresses.
 
 ## Getting started
 
-The project does not yet include a Cargo manifest or a runnable build. Setup and usage instructions will be added when the implementation is available.
+Install the stable Rust toolchain, then run `cargo test --locked` to check the scaffold. A runnable launcher and usage instructions will be added as development progresses.
 
 ## Contributing
 

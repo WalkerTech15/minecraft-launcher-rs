@@ -1,0 +1,44 @@
+name: Rust CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rust-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Rust checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Report initial project state
+        if: hashFiles('Cargo.toml') == ''
+        run: echo "::notice::No Cargo.toml yet. Rust checks will run when the project is added."
+
+      - name: Install stable Rust
+        if: hashFiles('Cargo.toml') != ''
+        run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+
+      - name: Check formatting
+        if: hashFiles('Cargo.toml') != ''
+        run: cargo +stable fmt --all -- --check
+
+      - name: Check lints
+        if: hashFiles('Cargo.toml') != ''
+        run: cargo +stable clippy --locked --all-targets -- -D warnings
+
+      - name: Run tests
+        if: hashFiles('Cargo.toml') != ''
+        run: cargo +stable test --locked
